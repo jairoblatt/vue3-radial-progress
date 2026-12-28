@@ -77,6 +77,7 @@ export default defineComponent({
 
 | Name          | type             | Default   | description                                       |
 | ------------- | ---------------- | --------- | ------------------------------------------------- |
+|`gradientId`| string | auto | Unique SVG gradient ID. For SSR on Vue before 3.5, pass a stable ID per instance (e.g. `gradient-id="upload-progress"`). Vue 3.5+ generates SSR-safe IDs automatically. |
 |`diameter`| number | 200 | Sets width/diameter of the inner stroke.
 |`totalSteps`| number |10|  Sets the total steps/progress to the end.
 |`completedSteps`| number |0|  Sets the current progress of the inner stroke.

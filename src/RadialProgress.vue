@@ -1,9 +1,11 @@
 <script lang="ts" setup>
+  import * as Vue from 'vue';
   import { computed, reactive, ref, watch, withDefaults, defineProps } from 'vue';
   import { createId, toNumber } from './shared';
   import type { Numberish, Nullable } from './types';
 
   export interface Props {
+    gradientId?: string;
     diameter?: Numberish;
     totalSteps?: Numberish;
     completedSteps?: Numberish;
@@ -46,7 +48,10 @@
   const strokeDashoffset = ref(0);
   const currentAngle = ref(0);
   const gradientAnimation = ref<Nullable<number>>(null);
-  const id = createId();
+  // Vue 3.5+ allocates matching IDs during SSR and hydration.
+  const { useId } = Vue as typeof Vue & { useId?: () => string };
+  const generatedId = useId ? useId() : props.gradientId || createId();
+  const id = computed(() => props.gradientId || generatedId);
 
   const radius = computed(() => toNumber(props.diameter) / 2);
   const innerCircleDiameter = computed(() => {
